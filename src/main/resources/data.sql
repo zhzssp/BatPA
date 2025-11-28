@@ -1,0 +1,1 @@
+INSERT INTO users(name, age, province) VALUES('Alice', 20, 'SH');

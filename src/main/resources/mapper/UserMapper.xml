@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.zhzssp.BatPA.mapper.UserMapper">
+    <select id="queryByConditions" resultType="com.zhzssp.BatPA.entity.User">
+        SELECT * FROM users
+        <where>
+            <if test="name != null">AND name = #{name}</if>
+            <if test="age != null">AND age = #{age}</if>
+            <if test="province != null">AND province = #{province}</if>
+        </where>
+    </select>
+</mapper>
