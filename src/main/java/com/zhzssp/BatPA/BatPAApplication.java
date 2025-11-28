@@ -31,16 +31,18 @@ public class BatPAApplication {
 
             // JPA Executor: 单条件
             Query<User> q1 = Query.select(User.class).where("age", 20);
+            q1.forceJPA();
             // 封装路由，对外暴露统一接口
             List<User> users1 = userService.query(q1);
-            System.out.println("JPA Executor: " + users1);
+            System.out.println("Execution Result: " + users1);
 
             // MyBatis Executor: 多条件
             Query<User> q2 = Query.select(User.class)
                     .where("age", 20)
                     .where("province", "SH");
+            q2.forceJPA();
             List<User> users2 = userService.query(q2);
-            System.out.println("MyBatis Executor: " + users2);
+            System.out.println("Execution Result: " + users2);
         };
     }
 }

@@ -17,6 +17,8 @@ public class JPAExecutor<T> implements Executor<T> {
 
     @Override
     public <R> List<R> execute(Query<T> query, Class<R> projection) {
+        System.out.println("JPAExecutor: Executing query for class type " + query.getEntityClass().getSimpleName());
+
         CriteriaBuilder cb = em.getCriteriaBuilder();
         CriteriaQuery<R> cq = cb.createQuery(projection);
         Root<T> root = cq.from(query.getEntityClass());
